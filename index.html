@@ -250,6 +250,7 @@
         }
         @media (min-width: 720px) {
             .process-strip { grid-template-columns: repeat(3, 1fr); }
+            .process-strip.cols-2 { grid-template-columns: repeat(2, 1fr); }
         }
         .process-cell {
             border-bottom: 1px solid rgba(214, 180, 106, 0.1);
@@ -358,7 +359,6 @@
             color: var(--muted); font-size: 0.8rem;
             display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
         }
-        /* Lightbox */
         .lightbox {
             display: none;
             position: fixed;
@@ -452,7 +452,7 @@
                     <h2>Case Studies</h2>
                 </div>
                 <p class="section-description">
-                    Each project shows process (blockout → layout → final) and measurable results.
+                    Each project shows process and measurable results.
                 </p>
             </div>
             <article class="case">
@@ -471,15 +471,9 @@
                 <div class="case-hero-media">
                     <img src="images/mimesis-final-01.jpg" alt="MIMESIS final gameplay">
                 </div>
-                <div class="process-strip">
+                <div class="process-strip cols-2">
                     <div class="process-cell">
-                        <div class="process-label">01 · Blockout</div>
-                        <div class="process-media">
-                            <img src="images/mimesis-blockout.jpg" alt="MIMESIS blockout">
-                        </div>
-                    </div>
-                    <div class="process-cell">
-                        <div class="process-label">02 · Layout / Flow</div>
+                        <div class="process-label">01 · Layout / Flow</div>
                         <div class="process-media">
                             <video controls playsinline preload="metadata" title="MIMESIS Layout / Flow">
                                 <source src="images/mimesis-layout-flow.mp4" type="video/mp4">
@@ -487,7 +481,7 @@
                         </div>
                     </div>
                     <div class="process-cell">
-                        <div class="process-label">03 · Atmosphere</div>
+                        <div class="process-label">02 · Atmosphere</div>
                         <div class="process-media">
                             <img src="images/mimesis-atmosphere.jpg" alt="MIMESIS atmosphere">
                         </div>
@@ -529,12 +523,12 @@
                     </div>
                     <div class="process-strip">
                         <div class="process-cell">
-                            <div class="process-label">Blockout</div>
-                            <div class="process-media"><img src="images/moss-blockout.jpg" alt="Moss blockout"></div>
+                            <div class="process-label">Atmosphere</div>
+                            <div class="process-media"><img src="images/moss-atmosphere.jpg" alt="Moss atmosphere"></div>
                         </div>
                         <div class="process-cell">
-                            <div class="process-label">Final / Atmosphere</div>
-                            <div class="process-media"><img src="images/moss-atmosphere.jpg" alt="Moss atmosphere"></div>
+                            <div class="process-label">Final</div>
+                            <div class="process-media"><img src="images/moss-final.jpg" alt="Moss final"></div>
                         </div>
                     </div>
                     <div class="case-body">
@@ -675,39 +669,32 @@
         <span><a href="mailto:annabobrenkold@gmail.com">annabobrenkold@gmail.com</a></span>
     </footer>
 </div>
-
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
     <button class="lightbox-close" type="button" aria-label="Close">×</button>
     <img src="" alt="Preview">
 </div>
-
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
-
 (function () {
     const lightbox = document.getElementById("lightbox");
     const lbImg = lightbox.querySelector("img");
     const closeBtn = lightbox.querySelector(".lightbox-close");
-
     function openLightbox(src, alt) {
         lbImg.src = src;
         lbImg.alt = alt || "Preview";
         lightbox.classList.add("is-open");
         document.body.style.overflow = "hidden";
     }
-
     function closeLightbox() {
         lightbox.classList.remove("is-open");
         lbImg.src = "";
         document.body.style.overflow = "";
     }
-
     document.querySelectorAll(".case-hero-media img, .process-media img").forEach(function (img) {
         img.addEventListener("click", function () {
             openLightbox(img.src, img.alt);
         });
     });
-
     closeBtn.addEventListener("click", closeLightbox);
     lightbox.addEventListener("click", function (e) {
         if (e.target === lightbox) closeLightbox();
